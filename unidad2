@@ -1,0 +1,148 @@
+#Avance - angel haziel gonzalez chavira y armando alvidrez renteria
+import time
+from functools import reduce
+
+#UNIDAD 1
+
+print("Unidad 1: Introducción a los Paradigmas\n")
+
+def hola_imperativo():
+    print("Hola Mundo desde C (Imperativo)")
+
+class HolaOO:
+    def mostrar(self):
+        print("Hola Mundo desde Java (OO)")
+
+hola_funcional = lambda: "Hola Mundo desde Python (Funcional)"
+
+# Ejemplos
+hola_imperativo()
+obj = HolaOO()
+obj.mostrar()
+print(hola_funcional())
+print("\n")
+
+
+#UNIDAD2
+
+print("Unidad 2: Programación Funcional\n")
+
+#expresiones
+suma = lambda x, y: x + y
+producto = lambda x, y: x * y
+
+print("Evaluación de expresiones:")
+print()
+print("5 + 3 =", suma(5, 3))
+print("4 * 6 =", producto(4, 6))
+print()
+
+
+#tipos
+print("Análisis de tipos:")
+print()
+valores = [42, 3.14, "Hola", [1, 2, 3], {"clave": "valor"}]
+for v in valores:
+    print(f"Valor: {v}, Tipo: {type(v)}")
+print()
+
+
+#funciones
+def cuadrado(n: int) -> int:
+    """Devuelve el cuadrado de un número"""
+    return n * n
+
+def es_par(n: int) -> bool:
+    """Verifica si un número es par"""
+    return n % 2 == 0
+
+print("Análisis de funciones:")
+print()
+print("Cuadrado de 5 =", cuadrado(5))
+print("¿6 es par? =", es_par(6))
+print()
+
+
+#metricas
+def suma_grande(n: int) -> int:
+    """Suma todos los números desde 0 hasta n-1"""
+    return sum(range(n))
+
+print("Métricas de rendimiento:")
+print()
+inicio = time.time()
+resultado = suma_grande(1000000)
+fin = time.time()
+print("Resultado de la suma grande =", resultado)
+print("Tiempo de ejecución (segundos) =", fin - inicio)
+print()
+
+
+#operadores funcionales
+numeros = [1, 2, 3, 4, 5]
+
+cuadrados = list(map(cuadrado, numeros))
+pares = list(filter(es_par, numeros))
+suma_total = reduce(lambda a, b: a + b, numeros)
+
+print("Operadores funcionales:")
+print()
+print("Lista de números:", numeros)
+print("Cuadrados:", cuadrados)
+print("Pares:", pares)
+print("Suma total con reduce:", suma_total)
+print()
+
+
+#recursividad
+def factorial(n: int) -> int:
+    """Cálculo recursivo del factorial"""
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+print("Recursividad:")
+print()
+print("Factorial de 5 =", factorial(5))
+print()
+
+
+#arboles
+arbol = {
+    "valor": "raiz",
+    "hijos": [
+        {"valor": "nodo1", "hijos": []},
+        {"valor": "nodo2", "hijos": [
+            {"valor": "nodo2.1", "hijos": []}
+        ]}
+    ]
+}
+
+def recorrer_arbol(nodo):
+    print("Visita:", nodo["valor"])
+    for hijo in nodo["hijos"]:
+        recorrer_arbol(hijo)
+
+print("Árbol (estructura anidada):")
+print()
+recorrer_arbol(arbol)
+print()
+
+
+#generadores python
+def numeros_infinito():
+    n = 0
+    while True:
+        yield n
+        n += 1
+
+print("Lazy Evaluation con generadores:")
+print()
+gen = numeros_infinito()
+for i in range(5):
+    print(next(gen))
+print()
+
+
+print("hola")
